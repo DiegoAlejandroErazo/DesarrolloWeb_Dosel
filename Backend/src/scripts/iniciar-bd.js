@@ -12,8 +12,8 @@ const { database, ...servidor } = entorno.bd;
 let conexion;
 try {
   conexion = await mysql.createConnection({ ...servidor, charset: 'utf8mb4', multipleStatements: true });
-  for (const archivo of ['01-esquema.sql', '02-datos-iniciales.sql']) {
-    const sql = await readFile(join(RAIZ_BACKEND, '../base-de-datos', archivo), 'utf8');
+  for (const archivo of ['esquema.sql', 'datos.sql']) {
+    const sql = await readFile(join(RAIZ_BACKEND, '../BasedeDatos', archivo), 'utf8');
     // Los scripts usan el nombre "dosel"; aquí se respeta el definido en .env.
     await conexion.query(
       sql
